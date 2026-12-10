@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">fpod</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,7 +38,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="fpod-development-version">fpod (development version)<a class="anchor" aria-label="anchor" href="#fpod-development-version"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.2.0" id="fpod-120">fpod 1.2.0<a class="anchor" aria-label="anchor" href="#fpod-120"></a></h2>
 <ul><li>fp_read() now counts POD minutes from 1899-12-30 (the Delphi/Excel convention used by the FPOD and CPOD apps), not 1900-01-01. All times were previously 2 days late. This change is implemented to stay consistent with the FPOD/CPOD apps.</li>
 <li>fp_read() now calculates all times in UTC, and the <code>tz</code> argument only sets how they are displayed. The default is now <code>tz = "UTC"</code> (previously <code>""</code>, the local time zone). POD clocks have no daylight saving time, so reading them in a local time zone could add spurious one-hour shifts within a file.</li>
 <li>
@@ -54,7 +54,7 @@
 <li>added parameter time_offset to fp_read()</li>
 <li>added a time column to the “env” data.table in the list returned by fp_read()</li>
 </ul><div class="section level3">
-<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
+<h3 id="new-features-1-2-0">New features<a class="anchor" aria-label="anchor" href="#new-features-1-2-0"></a></h3>
 <ul><li>fp_read() now also adds a column <code>env$time_lost</code>, i.e. the recording time missed because the pod maxed out (hit its click limit) in a minute.</li>
 <li>fp_read() gains a <code>time_offset</code> argument (seconds or difftime), added to all times in a file. Use it to convert the POD clock to UTC (e.g. -2 hours for a clock set to Central European summer time) and to correct known clock errors. A warning is given for plain numbers under one hour, which are likely hours given without units.</li>
 <li>fp_read() adds a <code>time</code> column to <code>env</code>.</li>
@@ -63,7 +63,7 @@
 <li>fp_summarize() gains an <code>fpod_compat</code> argument (default <code>TRUE</code>). With <code>fpod_compat = TRUE</code>, every minute from the first click in <code>x</code> onwards counts as on, as in the FPOD app, which stops checking a C-POD’s tilt once it has seen a click. With <code>fpod_compat = FALSE</code>, only minutes where the pod was on (<code>env$pod_on</code>) count, which excludes minutes where the pod was tilted past its switch angle. F-POD results are the same either way.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="bug-fixes-development-version">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-1-2-0">Bug fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-1-2-0"></a></h3>
 <ul><li>CP1/CP3 files: records of types 251-253 are now skipped instead of being read as clicks, and reading stops at the end-of-data record (255). The last click of a file is no longer dropped.</li>
 <li>CP1/CP3 files: the minute after the last minute record that the FPOD app parses is now treated as on, matching the app.</li>
 <li>C-POD temperatures (<code>env$degC</code>) now keep their decimals (raw value / 5, as in the CPOD app). They were previously rounded to whole degrees.</li>
