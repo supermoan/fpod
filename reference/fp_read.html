@@ -81,7 +81,9 @@ to UTC and to correct a clock known to be wrong. For example, a clock set
 to Central European summer time (UTC+2) is 2 hours ahead of UTC, so use
 <code>as.difftime(-2, units = "hours")</code>; a clock that was 2 days slow needs
 <code>as.difftime(2, units = "days")</code>. Default 0 (the POD clock is assumed to
-run on UTC).</p></dd>
+run on UTC). A plain number is taken as seconds, and a warning is given if
+it is under one hour, since hours given without units are an easy
+mistake; use a difftime to avoid the warning.</p></dd>
 
 </dl></div>
     <div class="section level2">

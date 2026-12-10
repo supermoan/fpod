@@ -43,7 +43,9 @@ fp_read(file, tz = "UTC", simplify = TRUE, amp = "extended", time_offset = 0)
   (UTC+2) is 2 hours ahead of UTC, so use
   `as.difftime(-2, units = "hours")`; a clock that was 2 days slow needs
   `as.difftime(2, units = "days")`. Default 0 (the POD clock is assumed
-  to run on UTC).
+  to run on UTC). A plain number is taken as seconds, and a warning is
+  given if it is under one hour, since hours given without units are an
+  easy mistake; use a difftime to avoid the warning.
 
 ## Value
 
