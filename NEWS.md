@@ -1,4 +1,4 @@
-# fpod (development version)
+# fpod 1.2.0
 
 * fp_read() now counts POD minutes from 1899-12-30 (the Delphi/Excel
   convention used by the FPOD and CPOD apps), not 1900-01-01. All times were
